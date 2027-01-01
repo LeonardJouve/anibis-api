@@ -1,7 +1,7 @@
 {
-  "name": "tutti-api",
+  "name": "anibis-api",
   "version": "2.1.2",
-  "description": "Unofficial TypeScript client for the (reverse-engineered) tutti.ch API — search, listings, seller profiles, categories, suggestions, messaging, and Auth0 login.",
+  "description": "Unofficial TypeScript client for the (reverse-engineered) anibis.ch API — search, listings, seller profiles, categories, suggestions, messaging, and Auth0 login.",
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -36,8 +36,8 @@
     "demo:messages": "tsx demo-messages.ts"
   },
   "keywords": [
-    "tutti",
-    "tutti.ch",
+    "anibis",
+    "anibis.ch",
     "api",
     "client",
     "graphql",
@@ -48,15 +48,15 @@
     "switzerland",
     "classifieds"
   ],
-  "author": "Filippo Finke <filippofinke@protonmail.ch>",
+  "author": "Léonard Jouve <leonard.jouve@gmail.com> Filippo Finke <filippofinke@protonmail.ch>",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/filippofinke/tutti-api.git"
+    "url": "git+https://github.com/leonardjouve/anibis-api.git"
   },
-  "homepage": "https://filippofinke.github.io/tutti-api/",
+  "homepage": "https://github.com/leonardjouve/anibis-api",
   "bugs": {
-    "url": "https://github.com/filippofinke/tutti-api/issues"
+    "url": "https://github.com/leonardjouve/anibis-api/issues"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.5.0",
