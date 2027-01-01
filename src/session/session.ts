@@ -34,9 +34,9 @@ export interface SessionOptions {
 }
 
 const DEFAULT_APP: AppConfig = {
-  version: "Tutti/11.0.0(40011774)/Android/36",
-  source: "Android 11.0.0 (40011774)",
-  clientId: "android/11.0.0+env-live.git-a9330101d",
+  version: "Tutti/11.12.0(40011985)/Android/36",
+  source: "Android 11.12.0 (40011985)",
+  clientId: "android/11.12.0+env-live.git-bde20e321",
   userAgent: "ch.tutti/android (Google Pixel 7a, OS 16)",
 };
 

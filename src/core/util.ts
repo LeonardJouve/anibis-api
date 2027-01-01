@@ -1,3 +1,12 @@
+/** True when running on Node (vs a browser). Used to pick the default HTTP
+ *  transport. Guards every access so a browser — where `process` is absent —
+ *  returns false instead of throwing. */
+export function runningOnNode(): boolean {
+  if (typeof process === "undefined") return false;
+  const { versions } = process;
+  return typeof versions === "object" && typeof versions.node === "string";
+}
+
 /** Isomorphic UUID v4. Prefers WebCrypto; falls back to Math.random (fine — this
  *  is just a per-install device hash, not a security token). */
 export function uuidv4(): string {

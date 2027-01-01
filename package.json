@@ -68,5 +68,8 @@
     "tsx": "^4.0.0",
     "typedoc": "^0.28.19",
     "typescript": "^5.5.0"
+  },
+  "dependencies": {
+    "impit": "^0.14.12"
   }
 }

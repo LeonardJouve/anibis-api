@@ -11,7 +11,7 @@
   </a>
 </p>
 
-> 🌐 Unofficial, dependency-free TypeScript client for the (reverse-engineered) private API of [tutti.ch](https://www.tutti.ch): search & filters, listings, seller profiles, categories, suggestions, live messaging, and Auth0 login.
+> 🌐 Unofficial TypeScript client for the (reverse-engineered) private API of [tutti.ch](https://www.tutti.ch): search & filters, listings, seller profiles, categories, suggestions, live messaging, and Auth0 login.
 
 > ⚠️ **Unofficial and not affiliated with, endorsed by, or sponsored by tutti.ch or Swiss Marketplace Group.** "tutti" is a trademark of its respective owner. Reverse-engineered for interoperability and research only. Respect tutti.ch's terms of service and rate limits — use at your own risk.
 
@@ -24,15 +24,13 @@
 - 🔐 **Auth0 login** (authorization-code + PKCE) with a swappable captcha provider (manual, or Google Gemini vision)
 - 🖼️ Built-in **dependency-free SVG→PNG** engine (renders the login captcha for OCR)
 - 💾 Pluggable **session persistence** (in-memory / file / your own store)
-- 🧩 Object-oriented (one instance per account), **zero runtime dependencies**, ESM + CJS + types
+- 🧩 Object-oriented (one instance per account), **one runtime dependency** (impit, for tutti's TLS requirement), ESM + CJS + types
 
 ## Install
 
 ```sh
 npm install @leonardjouve/tutti-api
 ```
-
-Requires Node 18+ (global `fetch`) or a browser.
 
 ## Usage
 
