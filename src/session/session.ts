@@ -1,11 +1,11 @@
 import { uuidv4 } from "../core/util";
+import { generateAppId } from "./otp";
 
 /** App identity headers. Defaults mirror a captured tutti Android client. */
 export interface AppConfig {
   version: string; // X-App-Version
   source: string; // X-Tutti-Source
   clientId: string; // X-Tutti-Client-Identifier
-  appId: string; // X-App-Id
   userAgent: string; // User-Agent (WAF checks this — Node's default UA is blocked)
 }
 
@@ -34,11 +34,10 @@ export interface SessionOptions {
 }
 
 const DEFAULT_APP: AppConfig = {
-  version: "Tutti/11.0.0(40011774)/Android/36",
-  source: "Android 11.0.0 (40011774)",
-  clientId: "android/11.0.0+env-live.git-a9330101d",
-  appId: "",
-  userAgent: "ch.tutti/android (Google Pixel 7a, OS 16)",
+  version: "Anibis/11.12.0(40011985)/Android/36",
+  source: "Android 11.12.0 (40011985)",
+  clientId: "android/11.12.0+env-live.git-bde20e321",
+  userAgent: "ch.anibis.anibis/android (Google Pixel 7a, OS 16)",
 };
 
 /** Per-account state and the single source of request headers. One Session =
@@ -56,18 +55,34 @@ export class Session {
     this.auth = opts.auth;
   }
 
-  /** Headers for every request. Called per request so auth changes apply at once. */
+  /** Headers for every request. Called per request so auth changes apply at once.
+   *  Excludes `X-App-Id`, which depends on the request: see {@link appId}. */
   buildHeaders(): Record<string, string> {
     return {
       "X-Tutti-Hash": this.tuttiHash,
       "X-Tutti-Source": this.app.source,
       "X-Tutti-Client-Identifier": this.app.clientId,
       "X-App-Version": this.app.version,
-      "X-App-Id": this.app.appId,
       "User-Agent": this.app.userAgent,
       "Accept-Language": this.language,
       ...this.authHeaders(),
     };
+  }
+
+  /** `language` as the GraphQL `Language` enum value (e.g. `de` → `DE`). */
+  get gqlLanguage(): string {
+    return this.language.slice(0, 2).toUpperCase();
+  }
+
+  /** One-time `X-App-Id` header value for a request. `path` includes the API
+   *  version and query; `body` is the exact string sent. */
+  appId(path: string, body = ""): Promise<string> {
+    return generateAppId({
+      userAgent: this.app.userAgent,
+      appVersion: this.app.version,
+      path,
+      body,
+    });
   }
 
   /** Tutti authenticates with the session token in `X-Tutti-Auth` (NOT a Bearer

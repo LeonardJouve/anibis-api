@@ -84,8 +84,10 @@ export class HttpClient {
       headers["Content-Type"] = "application/json; charset=utf-8";
       body = JSON.stringify(init.body);
     }
+    const fullPath = this.buildPath(path, init.query);
+    headers["X-App-Id"] = await session.appId(fullPath, body);
     try {
-      return await fetch(this.buildUrl(path, init.query), {
+      return await fetch(`${this.opts.baseURL}${fullPath}`, {
         method,
         headers,
         body,
@@ -96,16 +98,18 @@ export class HttpClient {
     }
   }
 
-  private buildUrl(path: string, query?: RequestInit["query"]): string {
-    let url = `${this.opts.baseURL}/${this.opts.apiVersion}${path}`;
+  /** Versioned path plus query, as the server sees it (`/v10/graphql?a=b`).
+   *  Used for both the URL and the `X-App-Id` token, which must agree. */
+  private buildPath(path: string, query?: RequestInit["query"]): string {
+    let fullPath = `/${this.opts.apiVersion}${path}`;
     if (query) {
       const qs = new URLSearchParams();
       for (const [k, v] of Object.entries(query)) {
         if (v !== undefined) qs.set(k, String(v));
       }
       const s = qs.toString();
-      if (s) url += `?${s}`;
+      if (s) fullPath += `?${s}`;
     }
-    return url;
+    return fullPath;
   }
 }

@@ -79,10 +79,16 @@ export interface CategoryRef {
   categoryID: string;
   label: string;
 }
+export interface ListingLocalization {
+  title: string;
+  body?: string; // listing details only
+  translationStatus?: string;
+}
 export interface Listing {
   __typename?: string;
   listingID: string;
-  title: string;
+  /** Title/body in the session's language. */
+  localization: ListingLocalization;
   address?: string | null;
   formattedPrice?: string;
   primaryCategory?: CategoryRef;

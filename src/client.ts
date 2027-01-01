@@ -59,7 +59,7 @@ export class TuttiClient {
       });
 
     const http = new HttpClient({
-      baseURL: options.baseURL ?? "https://api.tutti.ch",
+      baseURL: options.baseURL ?? "https://api.anibis.ch",
       apiVersion: options.apiVersion ?? "v10",
       session: this.session,
       fetch: fetchImpl,
@@ -68,22 +68,22 @@ export class TuttiClient {
 
     const oauth: OAuthConfig = { ...DEFAULT_OAUTH, ...options.oauth };
 
-    this.listings = new ListingsResource(this.transport);
+    this.listings = new ListingsResource(this.transport, this.session);
     this.localities = new LocalitiesResource(this.transport);
     this.account = new AccountResource(http, this.session, fetchImpl, oauth);
     this.messaging = new MessagingResource(http);
     this.categories = new CategoriesResource(this.transport);
-    this.profiles = new ProfilesResource(this.transport);
+    this.profiles = new ProfilesResource(this.transport, this.session);
     this.suggestions = new SuggestionsResource(this.transport, this.session);
   }
 
   /** Keyword/category/filter search. `search('sofa').category('furniture')...` */
   search(query?: string): SearchBuilder {
-    return new SearchBuilder(this.transport, "query", query);
+    return new SearchBuilder(this.transport, this.session, "query", query);
   }
 
   /** Browse a category by its opaque search token (from a prior result). */
   browse(token: string): SearchBuilder {
-    return new SearchBuilder(this.transport, "token", token);
+    return new SearchBuilder(this.transport, this.session, "token", token);
   }
 }

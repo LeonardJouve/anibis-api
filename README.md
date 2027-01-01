@@ -15,9 +15,9 @@
   </a>
 </p>
 
-> 🌐 Unofficial, dependency-free TypeScript client for the (reverse-engineered) private API of [tutti.ch](https://www.tutti.ch): search & filters, listings, seller profiles, categories, suggestions, live messaging, and Auth0 login.
+> 🌐 Unofficial, dependency-free TypeScript client for the (reverse-engineered) private API of [anibis.ch](https://www.anibis.ch): search & filters, listings, seller profiles, categories, suggestions, live messaging, and Auth0 login.
 
-> ⚠️ **Not affiliated with tutti.ch.** Reverse-engineered for interoperability and research. Respect tutti.ch's terms of service and rate limits — use at your own risk.
+> ⚠️ **Unofficial and not affiliated with, endorsed by, or sponsored by anibis.ch or Swiss Marketplace Group.** "anibis" is a trademark of its respective owner. Reverse-engineered for interoperability and research only. Respect anibis.ch's terms of service and rate limits — use at your own risk.
 
 ### 🏠 [Homepage](https://github.com/filippofinke/tutti-api)
 
@@ -191,4 +191,4 @@ This project is [MIT](./LICENSE) licensed.
 
 ***
 
-_Reverse-engineered for educational purposes — not affiliated with tutti.ch._
+_Reverse-engineered for educational purposes — not affiliated with anibis.ch._
