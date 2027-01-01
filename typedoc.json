@@ -2,7 +2,7 @@
   "$schema": "https://typedoc.org/schema.json",
   "entryPoints": ["src/index.ts"],
   "out": "docs",
-  "name": "anibis-api",
+  "name": "@leonardjouve/anibis-api",
   "readme": "README.md",
   "includeVersion": true,
   "excludeInternal": true,

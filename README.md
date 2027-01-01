@@ -1,7 +1,7 @@
 <h1 align="center">Welcome to anibis-api 👋</h1>
 <p align="center">
-  <a href="https://www.npmjs.com/package/anibis-api" target="_blank">
-    <img alt="Version" src="https://img.shields.io/npm/v/anibis-api.svg" />
+  <a href="https://www.npmjs.com/package/@leonardjouve/anibis-api" target="_blank">
+    <img alt="Version" src="https://img.shields.io/npm/v/@leonardjouve/anibis-api.svg" />
   </a>
   <a href="https://github.com/LeonardJouve/anibis-api/blob/main/LICENSE" target="_blank">
     <img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg" />
@@ -29,7 +29,7 @@
 ## Install
 
 ```sh
-npm install anibis-api
+npm install @leonardjouve/anibis-api
 ```
 
 Requires Node 18+ (global `fetch`) or a browser.
@@ -37,7 +37,7 @@ Requires Node 18+ (global `fetch`) or a browser.
 ## Usage
 
 ```ts
-import { TuttiClient } from "anibis-api";
+import { TuttiClient } from "@leonardjouve/anibis-api";
 
 const client = new TuttiClient(); // anonymous; random device hash
 
@@ -82,7 +82,7 @@ await client.suggestions.search("sof");
 anibis uses Auth0, then exchanges the JWT for a **session token** sent as `X-Tutti-Auth` (~1-year validity).
 
 ```ts
-import { LLMCaptchaProvider, ManualCaptchaProvider, Session } from "anibis-api";
+import { LLMCaptchaProvider, ManualCaptchaProvider, Session } from "@leonardjouve/anibis-api";
 
 // Full login. The Auth0 page has a captcha, solved by a swappable provider:
 //   ManualCaptchaProvider (default) — saves the image, you type the text
@@ -99,7 +99,7 @@ await client.account.authenticateJWT(auth0AccessToken);
 `Session.toJSON()/fromJSON()` give a plain snapshot; a **`SessionStore`** persists it under a key. Providers are interchangeable — `InMemorySessionStore` and `FileSessionStore` ship; add Redis/DB by implementing `save / load / delete / keys`.
 
 ```ts
-import { FileSessionStore, Session, TuttiClient } from "anibis-api";
+import { FileSessionStore, Session, TuttiClient } from "@leonardjouve/anibis-api";
 
 const store = new FileSessionStore("./sessions");
 await store.save("alice", client.session.toJSON());

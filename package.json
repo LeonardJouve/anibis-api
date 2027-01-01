@@ -1,5 +1,5 @@
 {
-  "name": "anibis-api",
+  "name": "@leonardjouve/anibis-api",
   "version": "0.1.1",
   "description": "Unofficial TypeScript client for the (reverse-engineered) anibis.ch API — search, listings, seller profiles, categories, suggestions, messaging, and Auth0 login.",
   "type": "module",
