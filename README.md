@@ -174,7 +174,7 @@ npm run docs        # generate API docs (TypeDoc) into docs/
 ## 🤝 Contributing
 
 Contributions, issues and feature requests are welcome!<br />
-Feel free to check the [issues page](https://github.com/filippofinke/tutti-api/issues). Commits follow [Conventional Commits](https://www.conventionalcommits.org/); releases are automated with [release-please](https://github.com/googleapis/release-please) — merged commits accumulate into a Release PR that, once merged, tags the version and publishes to npm.
+Feel free to check the [issues page](https://github.com/filippofinke/tutti-api/issues). Commits follow [Conventional Commits](https://www.conventionalcommits.org/); pushing a version tag (`npm version <patch|minor|major> && git push --follow-tags`) publishes to npm.
 
 ## Show your support
 

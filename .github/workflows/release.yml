@@ -1,42 +1,27 @@
 name: Release
 
+# Publishes to npm when a version tag is pushed:
+#   npm version patch|minor|major && git push --follow-tags
 on:
   push:
-    branches: [main]
+    tags: ["v*"]
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
+  id-token: write # npm trusted publishing (OIDC, no token) + provenance
 
 jobs:
-  # Maintains the "Release PR" (version bump + CHANGELOG). Merging it tags +
-  # creates a GitHub Release, which sets release_created=true for the publish job.
-  release-please:
-    runs-on: ubuntu-latest
-    outputs:
-      release_created: ${{ steps.release.outputs.release_created }}
-      tag_name: ${{ steps.release.outputs.tag_name }}
-    steps:
-      - uses: googleapis/release-please-action@v4
-        id: release
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-
-  # Runs only when a release was just cut. Publishes the package to npm.
   publish:
-    needs: release-please
-    if: needs.release-please.outputs.release_created == 'true'
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      id-token: write # npm trusted publishing (OIDC, no token) + provenance
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 24 # npm >= 11.5.1, required for trusted publishing
           registry-url: "https://registry.npmjs.org"
-          cache: npm
+      - name: Check that the tag matches package.json
+        run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
       - run: npm ci
-      - run: npm run build
-      - run: npm publish --provenance --access public
+      - run: npm run ci
+      - run: npm run typecheck
+      - run: npm publish --provenance --access public # builds via prepublishOnly
