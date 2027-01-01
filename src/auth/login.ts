@@ -17,10 +17,10 @@ export interface OAuthConfig {
 }
 
 export const DEFAULT_OAUTH: OAuthConfig = {
-  authBaseURL: "https://auth.tutti.ch",
-  clientId: "lykoMeGKh14siOyOVev0QBAB8vsSKV7b",
-  redirectUri: "ch.tutti://auth.tutti.ch/android/ch.tutti/callback",
-  audience: "https://api.tutti.ch",
+  authBaseURL: "https://auth.anibis.ch",
+  clientId: "ilfg2qSJbRIK2EDP5enefLqBkeiRSwDQ",
+  redirectUri: "ch.anibis.anibis://auth.anibis.ch/android/ch.anibis.anibis/callback",
+  audience: "https://api.anibis.ch",
   scope: "openid profile email",
   uiLocales: "en",
 };
