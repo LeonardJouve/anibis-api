@@ -1,6 +1,7 @@
 import type { GraphQLTransport } from "../core/graphql";
 import type { SortDirection } from "../core/types";
 import { getPublicAccountInfo, searchListingsByUser } from "../operations";
+import type { Session } from "../session/session";
 
 export interface UserListingsOptions {
   direction?: SortDirection; // default "desc"
@@ -11,7 +12,10 @@ export interface UserListingsOptions {
 
 /** Public seller profiles + their listings. Returns raw GraphQL data. */
 export class ProfilesResource {
-  constructor(private readonly transport: GraphQLTransport) {}
+  constructor(
+    private readonly transport: GraphQLTransport,
+    private readonly session: Session,
+  ) {}
 
   /** A seller's public account info (`GetPublicAccountInfoQuery`). */
   get(publicAccountID: string): Promise<unknown> {
@@ -30,6 +34,7 @@ export class ProfilesResource {
       offset: options.offset ?? 0,
       size: options.size ?? 30,
       imageHeight: options.imageHeight ?? 630,
+      language: this.session.gqlLanguage,
     });
   }
 }

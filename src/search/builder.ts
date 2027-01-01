@@ -17,6 +17,7 @@ import {
   searchListingsByToken,
   updateFilters,
 } from "../operations";
+import type { Session } from "../session/session";
 import { SearchResult } from "./result";
 
 export type SearchMode = "query" | "token";
@@ -40,6 +41,7 @@ export class SearchBuilder {
 
   constructor(
     private readonly transport: GraphQLTransport,
+    private readonly session: Session,
     private readonly mode: SearchMode,
     seed?: string,
   ) {
@@ -153,6 +155,7 @@ export class SearchBuilder {
       includePlacements: false,
       includeExtraInfo: true,
       placementsVariant: null as string | null,
+      language: this.session.gqlLanguage,
     };
     if (this.mode === "token") {
       return { ...common, token: this._token, placementsVariant: "SMG" };

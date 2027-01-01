@@ -25,7 +25,7 @@ async function main(): Promise<void> {
     const place = loc
       ? `${loc.postcode ?? ""} ${loc.locationName ?? ""}`.trim()
       : "";
-    console.log(`• [${l.listingID}] ${l.title}`);
+    console.log(`• [${l.listingID}] ${l.localization.title}`);
     console.log(
       `    ${l.formattedPrice ?? "—"}   ${place}   ${l.timestamp ?? ""}`,
     );
@@ -40,7 +40,7 @@ async function main(): Promise<void> {
   for await (const listing of result.paginate()) {
     n += 1;
     console.log(
-      `  ${String(n).padStart(2)}. ${listing.title} — ${listing.formattedPrice ?? "—"}`,
+      `  ${String(n).padStart(2)}. ${listing.localization.title} — ${listing.formattedPrice ?? "—"}`,
     );
     if (n >= 25) break;
   }
