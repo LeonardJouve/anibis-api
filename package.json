@@ -55,11 +55,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/leonardjouve/anibis-api.git"
+    "url": "git+https://github.com/LeonardJouve/anibis-api.git"
   },
-  "homepage": "https://github.com/leonardjouve/anibis-api",
+  "homepage": "https://github.com/LeonardJouve/anibis-api",
   "bugs": {
-    "url": "https://github.com/leonardjouve/anibis-api/issues"
+    "url": "https://github.com/LeonardJouve/anibis-api/issues"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.5.0",
