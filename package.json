@@ -1,6 +1,6 @@
 {
   "name": "anibis-api",
-  "version": "2.1.2",
+  "version": "0.1.0",
   "description": "Unofficial TypeScript client for the (reverse-engineered) anibis.ch API — search, listings, seller profiles, categories, suggestions, messaging, and Auth0 login.",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -48,7 +48,10 @@
     "switzerland",
     "classifieds"
   ],
-  "author": "Léonard Jouve <leonard.jouve@gmail.com> Filippo Finke <filippofinke@protonmail.ch>",
+  "author": "Léonard Jouve <leonard.jouve@gmail.com>",
+  "contributors": [
+    "Filippo Finke <filippofinke@protonmail.ch>"
+  ],
   "license": "MIT",
   "repository": {
     "type": "git",
