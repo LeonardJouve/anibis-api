@@ -1,17 +1,13 @@
-<h1 align="center">Welcome to tutti-api 👋</h1>
+<h1 align="center">Welcome to anibis-api 👋</h1>
 <p align="center">
-  <img alt="Version" src="https://img.shields.io/npm/v/tutti-api.svg">
-  <a href="https://filippofinke.github.io/tutti-api/" target="_blank">
-    <img alt="Documentation" src="https://img.shields.io/badge/documentation-yes-brightgreen.svg" />
+  <a href="https://www.npmjs.com/package/anibis-api" target="_blank">
+    <img alt="Version" src="https://img.shields.io/npm/v/anibis-api.svg" />
   </a>
-  <a href="https://github.com/filippofinke/tutti-api/blob/main/LICENSE" target="_blank">
+  <a href="https://github.com/LeonardJouve/anibis-api/blob/main/LICENSE" target="_blank">
     <img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg" />
   </a>
-  <a href="https://github.com/filippofinke/tutti-api/actions/workflows/ci.yml" target="_blank">
-    <img alt="CI" src="https://github.com/filippofinke/tutti-api/actions/workflows/ci.yml/badge.svg" />
-  </a>
-  <a href="https://twitter.com/filippofinke" target="_blank">
-    <img alt="Twitter: filippofinke" src="https://img.shields.io/twitter/follow/filippofinke.svg?style=social" />
+  <a href="https://github.com/LeonardJouve/anibis-api/actions/workflows/ci.yml" target="_blank">
+    <img alt="CI" src="https://github.com/LeonardJouve/anibis-api/actions/workflows/ci.yml/badge.svg" />
   </a>
 </p>
 
@@ -19,10 +15,7 @@
 
 > ⚠️ **Unofficial and not affiliated with, endorsed by, or sponsored by anibis.ch or Swiss Marketplace Group.** "anibis" is a trademark of its respective owner. Reverse-engineered for interoperability and research only. Respect anibis.ch's terms of service and rate limits — use at your own risk.
 
-### 🏠 [Homepage](https://github.com/filippofinke/tutti-api)
-
-### 📖 [Documentation](https://filippofinke.github.io/tutti-api/)
-
+> 🍴 Based on [tutti-api](https://github.com/filippofinke/tutti-api) by [Filippo Finke](https://github.com/filippofinke), adapted from tutti.ch to anibis.ch.
 ## Features
 
 - 🔍 Fluent **search** with filters (category, price, location, intervals, single/multi-select) + cursor pagination
@@ -36,7 +29,7 @@
 ## Install
 
 ```sh
-npm install tutti-api
+npm install anibis-api
 ```
 
 Requires Node 18+ (global `fetch`) or a browser.
@@ -44,7 +37,7 @@ Requires Node 18+ (global `fetch`) or a browser.
 ## Usage
 
 ```ts
-import { TuttiClient } from "tutti-api";
+import { TuttiClient } from "anibis-api";
 
 const client = new TuttiClient(); // anonymous; random device hash
 
@@ -74,7 +67,7 @@ const locs = await client.localities.search("zür");
 const page = await client.browse(searchToken).fetch();
 
 // Filters for a category without fetching a listings page
-const { availableFilters } = await client.search().category("cars").updateFilters();
+const { filters } = await client.search().category("cars").updateFilters();
 
 // Categories, featured, seller profiles, autocomplete
 await client.categories.tree();
@@ -86,10 +79,10 @@ await client.suggestions.search("sof");
 
 ### Authentication
 
-tutti uses Auth0, then exchanges the JWT for a tutti **session token** sent as `X-Tutti-Auth` (~1-year validity).
+anibis uses Auth0, then exchanges the JWT for a **session token** sent as `X-Tutti-Auth` (~1-year validity).
 
 ```ts
-import { LLMCaptchaProvider, ManualCaptchaProvider, Session } from "tutti-api";
+import { LLMCaptchaProvider, ManualCaptchaProvider, Session } from "anibis-api";
 
 // Full login. The Auth0 page has a captcha, solved by a swappable provider:
 //   ManualCaptchaProvider (default) — saves the image, you type the text
@@ -106,7 +99,7 @@ await client.account.authenticateJWT(auth0AccessToken);
 `Session.toJSON()/fromJSON()` give a plain snapshot; a **`SessionStore`** persists it under a key. Providers are interchangeable — `InMemorySessionStore` and `FileSessionStore` ship; add Redis/DB by implementing `save / load / delete / keys`.
 
 ```ts
-import { FileSessionStore, Session, TuttiClient } from "tutti-api";
+import { FileSessionStore, Session, TuttiClient } from "anibis-api";
 
 const store = new FileSessionStore("./sessions");
 await store.save("alice", client.session.toJSON());
@@ -159,30 +152,23 @@ npm run docs        # generate API docs (TypeDoc) into docs/
 ## Caveats
 
 - **Most filter element shapes are inferred** — captured requests only ever sent empty constraint arrays. Keyword search is unaffected; verify `location`/`interval` payloads against live traffic. The `price` shape is now verified against the app's `ListingPriceConstraint` input adapter: `freeOnly` is a **required** non-null Boolean (defaulted to `false` by `.price()`), `min`/`max` are optional.
-- **Login captcha is interactive by default** — the minted session token is long-lived (~1yr), so you log in rarely; `useToken()` skips it. `auth.tutti.ch` is behind Cloudflare.
+- **Login captcha is interactive by default** — the minted session token is long-lived (~1yr), so you log in rarely; `useToken()` skips it. `auth.anibis.ch` is behind Cloudflare.
 - **Default headers** mirror a captured Android client; override via `new TuttiClient({ app: { … } })`.
 
 ## Author
 
-👤 **Filippo Finke**
+👤 **Léonard Jouve** ([@LeonardJouve](https://github.com/LeonardJouve))
 
-* Website: [https://filippofinke.ch](https://filippofinke.ch)
-* Twitter: [@filippofinke](https://twitter.com/filippofinke)
-* Github: [@filippofinke](https://github.com/filippofinke)
-* LinkedIn: [@filippofinke](https://linkedin.com/in/filippofinke)
+Original [tutti-api](https://github.com/filippofinke/tutti-api) by **Filippo Finke** ([@filippofinke](https://github.com/filippofinke)).
 
 ## 🤝 Contributing
 
 Contributions, issues and feature requests are welcome!<br />
-Feel free to check the [issues page](https://github.com/filippofinke/tutti-api/issues). Commits follow [Conventional Commits](https://www.conventionalcommits.org/); pushing a version tag (`npm version <patch|minor|major> && git push --follow-tags`) publishes to npm.
+Feel free to check the [issues page](https://github.com/LeonardJouve/anibis-api/issues). Commits follow [Conventional Commits](https://www.conventionalcommits.org/); pushing a version tag (`npm version <patch|minor|major> && git push --follow-tags`) publishes to npm.
 
 ## Show your support
 
 Give a ⭐️ if this project helped you!
-
-<a href="https://www.buymeacoffee.com/filippofinke">
-  <img src="https://github.com/filippofinke/filippofinke/raw/main/images/buymeacoffe.png" alt="Buy Me A McFlurry">
-</a>
 
 ## 📝 License
 
