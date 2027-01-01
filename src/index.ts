@@ -42,6 +42,7 @@ export {
   HttpClient,
   type HttpClientOptions,
 } from "./core/http";
+export { impitFetch } from "./core/impit-fetch";
 export * from "./core/types";
 export {
   AccountResource,

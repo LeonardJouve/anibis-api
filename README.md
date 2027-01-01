@@ -11,7 +11,7 @@
   </a>
 </p>
 
-> 🌐 Unofficial, dependency-free TypeScript client for the (reverse-engineered) private API of [anibis.ch](https://www.anibis.ch): search & filters, listings, seller profiles, categories, suggestions, live messaging, and Auth0 login.
+> 🌐 Unofficial TypeScript client for the (reverse-engineered) private API of [anibis.ch](https://www.anibis.ch): search & filters, listings, seller profiles, categories, suggestions, live messaging, and Auth0 login.
 
 > ⚠️ **Unofficial and not affiliated with, endorsed by, or sponsored by anibis.ch or Swiss Marketplace Group.** "anibis" is a trademark of its respective owner. Reverse-engineered for interoperability and research only. Respect anibis.ch's terms of service and rate limits — use at your own risk.
 
@@ -24,7 +24,7 @@
 - 🔐 **Auth0 login** (authorization-code + PKCE) with a swappable captcha provider (manual, or Google Gemini vision)
 - 🖼️ Built-in **dependency-free SVG→PNG** engine (renders the login captcha for OCR)
 - 💾 Pluggable **session persistence** (in-memory / file / your own store)
-- 🧩 Object-oriented (one instance per account), **zero runtime dependencies**, ESM + CJS + types
+- 🧩 Object-oriented (one instance per account) **one runtime dependency** (impit, for Cloudflare TLS-fingerprint robustness), ESM + CJS + types
 
 ## Install
 
@@ -33,6 +33,18 @@ npm install @leonardjouve/anibis-api
 ```
 
 Requires Node 18+ (global `fetch`) or a browser.
+
+> ℹ️ **Transport.** On Node the client routes API requests through
+> [impit](https://npm.im/impit) (a real Chrome TLS fingerprint). anibis works
+> with Node's built-in `fetch` today, but its sibling tutti.ch is blocked by
+> Cloudflare's TLS-fingerprint check; impit keeps both robust and the code
+> shared. Inject your own transport via `new TuttiClient({ fetch })`.
+
+> ⚠️ **Browser use is limited** by CORS: the API sends no
+> `Access-Control-Allow-Origin` and rejects cross-origin preflights, so a normal
+> web page on another origin cannot call it directly (works same-origin, via a
+> proxy you control, or from an extension with host permissions). In a browser
+> the native `fetch` is used; impit is a lazy, Node-only import.
 
 ## Usage
 

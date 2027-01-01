@@ -1,6 +1,8 @@
 import { DEFAULT_OAUTH, type OAuthConfig, type RawFetch } from "./auth/login";
 import { GraphQLTransport } from "./core/graphql";
-import { HttpClient } from "./core/http";
+import { type FetchLike, HttpClient } from "./core/http";
+import { impitFetch } from "./core/impit-fetch";
+import { runningOnNode } from "./core/util";
 import { AccountResource } from "./resources/account";
 import { CategoriesResource } from "./resources/categories";
 import { ListingsResource } from "./resources/listings";
@@ -12,7 +14,7 @@ import { SearchBuilder } from "./search/builder";
 import { Session, type SessionOptions } from "./session/session";
 
 export interface TuttiClientOptions extends SessionOptions {
-  /** Default: https://api.tutti.ch */
+  /** Default: https://api.anibis.ch */
   baseURL?: string;
   /** Default: v10 */
   apiVersion?: string;
@@ -41,13 +43,24 @@ export class TuttiClient {
   readonly suggestions: SuggestionsResource;
 
   constructor(options: TuttiClientOptions = {}) {
-    const fetchImpl =
-      options.fetch ?? (globalThis.fetch as RawFetch | undefined);
-    if (!fetchImpl) {
+    const injected = options.fetch;
+    const globalFetch: RawFetch | undefined = globalThis.fetch;
+
+    // The Auth0 login flow drives a browser-style redirect chain and needs a
+    // full `fetch`. Node 18+ and browsers both provide one; otherwise the
+    // caller must inject it.
+    const loginFetch = injected ?? globalFetch;
+    if (!loginFetch) {
       throw new Error(
         "No fetch available. Use Node 18+, a browser, or pass options.fetch.",
       );
     }
+
+    // Cloudflare can block Node's built-in fetch (undici) by its TLS
+    // fingerprint (tutti does; anibis is more lenient), so on Node the API
+    // transport goes through impit. Browsers keep their native fetch.
+    const transportFetch: FetchLike =
+      injected ?? (runningOnNode() ? impitFetch : loginFetch);
 
     this.session =
       options.session ??
@@ -62,7 +75,7 @@ export class TuttiClient {
       baseURL: options.baseURL ?? "https://api.anibis.ch",
       apiVersion: options.apiVersion ?? "v10",
       session: this.session,
-      fetch: fetchImpl,
+      fetch: transportFetch,
     });
     this.transport = new GraphQLTransport(http);
 
@@ -70,7 +83,7 @@ export class TuttiClient {
 
     this.listings = new ListingsResource(this.transport, this.session);
     this.localities = new LocalitiesResource(this.transport);
-    this.account = new AccountResource(http, this.session, fetchImpl, oauth);
+    this.account = new AccountResource(http, this.session, loginFetch, oauth);
     this.messaging = new MessagingResource(http);
     this.categories = new CategoriesResource(this.transport);
     this.profiles = new ProfilesResource(this.transport, this.session);
