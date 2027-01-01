@@ -1,21 +1,21 @@
-<h1 align="center">Welcome to anibis-api 👋</h1>
+<h1 align="center">Welcome to tutti-api 👋</h1>
 <p align="center">
-  <a href="https://www.npmjs.com/package/anibis-api" target="_blank">
-    <img alt="Version" src="https://img.shields.io/npm/v/anibis-api.svg" />
+  <a href="https://www.npmjs.com/package/@leonardjouve/tutti-api" target="_blank">
+    <img alt="Version" src="https://img.shields.io/npm/v/@leonardjouve/tutti-api.svg" />
   </a>
-  <a href="https://github.com/LeonardJouve/anibis-api/blob/main/LICENSE" target="_blank">
+  <a href="https://github.com/LeonardJouve/anibis-api/blob/tutti/LICENSE" target="_blank">
     <img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg" />
   </a>
   <a href="https://github.com/LeonardJouve/anibis-api/actions/workflows/ci.yml" target="_blank">
-    <img alt="CI" src="https://github.com/LeonardJouve/anibis-api/actions/workflows/ci.yml/badge.svg" />
+    <img alt="CI" src="https://github.com/LeonardJouve/anibis-api/actions/workflows/ci.yml/badge.svg?branch=tutti" />
   </a>
 </p>
 
-> 🌐 Unofficial, dependency-free TypeScript client for the (reverse-engineered) private API of [anibis.ch](https://www.anibis.ch): search & filters, listings, seller profiles, categories, suggestions, live messaging, and Auth0 login.
+> 🌐 Unofficial, dependency-free TypeScript client for the (reverse-engineered) private API of [tutti.ch](https://www.tutti.ch): search & filters, listings, seller profiles, categories, suggestions, live messaging, and Auth0 login.
 
-> ⚠️ **Unofficial and not affiliated with, endorsed by, or sponsored by anibis.ch or Swiss Marketplace Group.** "anibis" is a trademark of its respective owner. Reverse-engineered for interoperability and research only. Respect anibis.ch's terms of service and rate limits — use at your own risk.
+> ⚠️ **Unofficial and not affiliated with, endorsed by, or sponsored by tutti.ch or Swiss Marketplace Group.** "tutti" is a trademark of its respective owner. Reverse-engineered for interoperability and research only. Respect tutti.ch's terms of service and rate limits — use at your own risk.
 
-> 🍴 Based on [tutti-api](https://github.com/filippofinke/tutti-api) by [Filippo Finke](https://github.com/filippofinke), adapted from tutti.ch to anibis.ch.
+> 🍴 Based on [tutti-api](https://github.com/filippofinke/tutti-api) by [Filippo Finke](https://github.com/filippofinke). Sibling of [anibis-api](https://github.com/LeonardJouve/anibis-api), maintained on the `tutti` branch of the same repository.
 ## Features
 
 - 🔍 Fluent **search** with filters (category, price, location, intervals, single/multi-select) + cursor pagination
@@ -29,7 +29,7 @@
 ## Install
 
 ```sh
-npm install anibis-api
+npm install @leonardjouve/tutti-api
 ```
 
 Requires Node 18+ (global `fetch`) or a browser.
@@ -37,7 +37,7 @@ Requires Node 18+ (global `fetch`) or a browser.
 ## Usage
 
 ```ts
-import { TuttiClient } from "anibis-api";
+import { TuttiClient } from "@leonardjouve/tutti-api";
 
 const client = new TuttiClient(); // anonymous; random device hash
 
@@ -79,10 +79,10 @@ await client.suggestions.search("sof");
 
 ### Authentication
 
-anibis uses Auth0, then exchanges the JWT for a **session token** sent as `X-Tutti-Auth` (~1-year validity).
+tutti uses Auth0, then exchanges the JWT for a **session token** sent as `X-Tutti-Auth` (~1-year validity).
 
 ```ts
-import { LLMCaptchaProvider, ManualCaptchaProvider, Session } from "anibis-api";
+import { LLMCaptchaProvider, ManualCaptchaProvider, Session } from "@leonardjouve/tutti-api";
 
 // Full login. The Auth0 page has a captcha, solved by a swappable provider:
 //   ManualCaptchaProvider (default) — saves the image, you type the text
@@ -99,7 +99,7 @@ await client.account.authenticateJWT(auth0AccessToken);
 `Session.toJSON()/fromJSON()` give a plain snapshot; a **`SessionStore`** persists it under a key. Providers are interchangeable — `InMemorySessionStore` and `FileSessionStore` ship; add Redis/DB by implementing `save / load / delete / keys`.
 
 ```ts
-import { FileSessionStore, Session, TuttiClient } from "anibis-api";
+import { FileSessionStore, Session, TuttiClient } from "@leonardjouve/tutti-api";
 
 const store = new FileSessionStore("./sessions");
 await store.save("alice", client.session.toJSON());
@@ -152,7 +152,7 @@ npm run docs        # generate API docs (TypeDoc) into docs/
 ## Caveats
 
 - **Most filter element shapes are inferred** — captured requests only ever sent empty constraint arrays. Keyword search is unaffected; verify `location`/`interval` payloads against live traffic. The `price` shape is now verified against the app's `ListingPriceConstraint` input adapter: `freeOnly` is a **required** non-null Boolean (defaulted to `false` by `.price()`), `min`/`max` are optional.
-- **Login captcha is interactive by default** — the minted session token is long-lived (~1yr), so you log in rarely; `useToken()` skips it. `auth.anibis.ch` is behind Cloudflare.
+- **Login captcha is interactive by default** — the minted session token is long-lived (~1yr), so you log in rarely; `useToken()` skips it. `auth.tutti.ch` is behind Cloudflare.
 - **Default headers** mirror a captured Android client; override via `new TuttiClient({ app: { … } })`.
 
 ## Author
@@ -177,4 +177,4 @@ This project is [MIT](./LICENSE) licensed.
 
 ***
 
-_Reverse-engineered for educational purposes — not affiliated with anibis.ch._
+_Reverse-engineered for educational purposes — not affiliated with tutti.ch._

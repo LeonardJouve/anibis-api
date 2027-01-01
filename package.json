@@ -1,7 +1,7 @@
 {
-  "name": "anibis-api",
-  "version": "0.1.1",
-  "description": "Unofficial TypeScript client for the (reverse-engineered) anibis.ch API — search, listings, seller profiles, categories, suggestions, messaging, and Auth0 login.",
+  "name": "@leonardjouve/tutti-api",
+  "version": "0.1.0",
+  "description": "Unofficial TypeScript client for the (reverse-engineered) tutti.ch API — search, listings, seller profiles, categories, suggestions, messaging, and Auth0 login.",
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -36,8 +36,8 @@
     "demo:messages": "tsx demo-messages.ts"
   },
   "keywords": [
-    "anibis",
-    "anibis.ch",
+    "tutti",
+    "tutti.ch",
     "api",
     "client",
     "graphql",
@@ -57,7 +57,7 @@
     "type": "git",
     "url": "git+https://github.com/LeonardJouve/anibis-api.git"
   },
-  "homepage": "https://github.com/LeonardJouve/anibis-api",
+  "homepage": "https://github.com/LeonardJouve/anibis-api/tree/tutti",
   "bugs": {
     "url": "https://github.com/LeonardJouve/anibis-api/issues"
   },

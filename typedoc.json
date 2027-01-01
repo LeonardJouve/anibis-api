@@ -2,13 +2,13 @@
   "$schema": "https://typedoc.org/schema.json",
   "entryPoints": ["src/index.ts"],
   "out": "docs",
-  "name": "anibis-api",
+  "name": "@leonardjouve/tutti-api",
   "readme": "README.md",
   "includeVersion": true,
   "excludeInternal": true,
   "categorizeByGroup": true,
   "intentionallyNotExported": ["RequestInit"],
   "navigationLinks": {
-    "GitHub": "https://github.com/LeonardJouve/anibis-api"
+    "GitHub": "https://github.com/LeonardJouve/anibis-api/tree/tutti"
   }
 }

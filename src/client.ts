@@ -59,7 +59,7 @@ export class TuttiClient {
       });
 
     const http = new HttpClient({
-      baseURL: options.baseURL ?? "https://api.anibis.ch",
+      baseURL: options.baseURL ?? "https://api.tutti.ch",
       apiVersion: options.apiVersion ?? "v10",
       session: this.session,
       fetch: fetchImpl,
