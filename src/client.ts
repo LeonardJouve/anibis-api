@@ -56,9 +56,9 @@ export class TuttiClient {
       );
     }
 
-    // tutti's Cloudflare zone blocks Node's built-in fetch (undici) by its TLS
-    // fingerprint, so on Node the API transport goes through impit instead.
-    // Browsers keep their native fetch, which is not fingerprinted.
+    // Cloudflare can block Node's built-in fetch (undici) by its TLS
+    // fingerprint (tutti does; anibis is more lenient), so on Node the API
+    // transport goes through impit. Browsers keep their native fetch.
     const transportFetch: FetchLike =
       injected ?? (runningOnNode() ? impitFetch : loginFetch);
 
